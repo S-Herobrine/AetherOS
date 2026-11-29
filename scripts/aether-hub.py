@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """
-AetherOS Universal Hub (7-in-1 OS Concept Realized)
-Combines Windows 11, Android 14 + GMS, NavaOS Glass, FlowOS Hybrid,
-macOS Smoothness, and Ubuntu Linux Core in one unified hub.
+AetherOS Universal Hub (7-in-1 OS Control Center)
+Forced Dark Frosted-Glass UI with Windows, Android 14 + GMS, macOS, Linux, NavaOS & FlowOS.
 """
 
 import subprocess
@@ -14,34 +13,57 @@ from gi.repository import Gtk, Adw, Gio, GLib
 
 CSS = b"""
 window {
-    background-color: #0b0a18;
+    background-color: #100e22;
     color: #ffffff;
 }
 .hub-banner {
-    background: linear-gradient(135deg, rgba(79, 134, 247, 0.25), rgba(124, 58, 237, 0.25));
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-image: linear-gradient(135deg, rgba(79, 134, 247, 0.32), rgba(124, 58, 237, 0.32));
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 20px;
     padding: 18px;
 }
 .hub-card {
-    background-color: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 16px;
-    padding: 14px;
+    background-image: linear-gradient(145deg, rgba(34, 31, 66, 0.92), rgba(22, 20, 46, 0.92));
+    border: 1px solid rgba(130, 150, 255, 0.24);
+    border-radius: 18px;
+    padding: 16px;
 }
 .hub-card:hover {
-    background-color: rgba(79, 134, 247, 0.14);
-    border-color: rgba(79, 134, 247, 0.50);
+    background-image: linear-gradient(145deg, rgba(54, 62, 120, 0.95), rgba(32, 34, 76, 0.95));
+    border-color: rgba(100, 170, 255, 0.70);
 }
 .action-btn {
-    background-color: #4F86F7;
+    background-image: linear-gradient(90deg, #4F86F7, #7C3AED);
     color: #ffffff;
     font-weight: 700;
     border-radius: 999px;
-    padding: 7px 14px;
+    padding: 8px 16px;
+    border: none;
 }
-.muted {
-    color: #a4a0b8;
+.pill-btn {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 8px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.20);
+}
+.card-title { color: #ffffff; }
+.muted { color: #b8b4d0; }
+notebook > header {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 4px;
+}
+notebook > header > tabs > tab {
+    color: #c2bedb;
+    padding: 6px 14px;
+    border-radius: 8px;
+}
+notebook > header > tabs > tab:checked {
+    background-color: rgba(79, 134, 247, 0.35);
+    color: #ffffff;
+    font-weight: 700;
 }
 """
 
@@ -63,8 +85,8 @@ def get_ram_summary():
 
 class UniversalHubWindow(Gtk.ApplicationWindow):
     def __init__(self, app):
-        super().__init__(application=app, title="AetherOS 1.0 — Universal 7-in-1 OS Hub")
-        self.set_default_size(900, 620)
+        super().__init__(application=app, title="AetherOS — One Ecosystem. Infinite Possibilities.")
+        self.set_default_size(920, 620)
 
         provider = Gtk.CssProvider()
         provider.load_from_data(CSS)
@@ -72,34 +94,34 @@ class UniversalHubWindow(Gtk.ApplicationWindow):
             self.get_display(), provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
         )
 
-        root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
         root.set_margin_top(16)
         root.set_margin_bottom(16)
         root.set_margin_start(18)
         root.set_margin_end(18)
         self.set_child(root)
 
-        # Top Banner
         banner = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=14)
         banner.add_css_class("hub-banner")
 
         btxt = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         btxt.set_hexpand(True)
         t = Gtk.Label(xalign=0)
-        t.set_markup("<span size='x-large' weight='bold'>✨ AetherOS 1.0 — One OS. Every Ecosystem.</span>")
+        t.set_markup("<span size='x-large' weight='bold' foreground='#ffffff'>AetherOS 1.0 — One Ecosystem. Infinite Possibilities.</span>")
         s = Gtk.Label(
             label="Windows 11 UX  •  Android 14 + GMS  •  NavaOS Glass  •  FlowOS Hybrid  •  macOS  •  Ubuntu Linux",
             xalign=0,
         )
         s.add_css_class("muted")
         self.ram_lbl = Gtk.Label(label=get_ram_summary(), xalign=0)
+        self.ram_lbl.add_css_class("card-title")
         btxt.append(t)
         btxt.append(s)
         btxt.append(self.ram_lbl)
         banner.append(btxt)
 
         cc_btn = Gtk.Button(label="🎛️ Control Center")
-        cc_btn.add_css_class("action-btn")
+        cc_btn.add_css_class("pill-btn")
         cc_btn.connect("clicked", lambda _b: subprocess.Popen(["python3", "/usr/local/bin/aether-control-center.py"]))
         banner.append(cc_btn)
 
@@ -109,37 +131,33 @@ class UniversalHubWindow(Gtk.ApplicationWindow):
         banner.append(install_btn)
         root.append(banner)
 
-        # Notebook Tabs for Full Feature Showoff
         notebook = Gtk.Notebook()
         notebook.set_vexpand(True)
         root.append(notebook)
 
-        # Tab 1: 7-in-1 Ecosystem Launchers
         tab1 = self._build_grid([
-            ("🪟 Windows 11 Layer", "Wine + DXVK runtime for .exe apps, games & Explorer tabs.", "Run .EXE App", ["bash", "/usr/local/bin/aether-windows-runner.sh"]),
-            ("🤖 Android 14 + GMS", "Google Play Store, Play Services, MicroG & .apk sideloader.", "Open Play Store", ["python3", "/usr/local/bin/aether-playstore.py"]),
-            ("🍎 macOS Runtime", "Darling Mach-O layer for .dmg & .app compatibility tools.", "Run .DMG App", ["bash", "/usr/local/bin/aether-macos-runner.sh"]),
-            ("🐧 Ubuntu 24.04 Core", "APT, Flatpak, AppImage, Bash/Zsh & AetherOS File Explorer.", "Open Files", ["python3", "/usr/local/bin/satasos-files.py"]),
-            ("✨ NavaOS Liquid Glass", "Frosted glass dock, centered Start Menu & floating widgets.", "Launch Widgets", ["python3", "/usr/local/bin/apexos-widgets.py"]),
-            ("⚡ FlowOS Tweaks", "Custom taskbar, theme toggle, zRAM & 4-second boot tuning.", "Open Tweaks", ["python3", "/usr/local/bin/apexos-tweaks.py"]),
+            ("preferences-desktop", "Windows 11 Layer", "Wine + DXVK runtime for .exe apps, games & Explorer tabs.", "Run .EXE App", ["bash", "/usr/local/bin/aether-windows-runner.sh"]),
+            ("system-software-install", "Android 14 + GMS", "Google Play Store, Play Services, MicroG & .apk sideloader.", "Open Play Store", ["python3", "/usr/local/bin/aether-playstore.py"]),
+            ("applications-system", "macOS Runtime", "Darling Mach-O layer for .dmg & .app compatibility tools.", "Run .DMG App", ["bash", "/usr/local/bin/aether-macos-runner.sh"]),
+            ("system-file-manager", "AetherOS Files", "Ubuntu 24.04 LTS + Explorer-style File Manager.", "Open Files", ["python3", "/usr/local/bin/satasos-files.py"]),
+            ("utilities-system-monitor", "System Monitor", "Live CPU, RAM, Disk, Network & Diagnostics bento dashboard.", "Open Monitor", ["python3", "/usr/local/bin/aether-monitor.py"]),
+            ("preferences-system", "Personalization & Tweaks", "Customize glass theme, dock, fonts & FlowOS performance.", "Open Settings", ["python3", "/usr/local/bin/satasos-settings.py"]),
         ])
         notebook.append_page(tab1, Gtk.Label(label="🌐 7-in-1 Ecosystems"))
 
-        # Tab 2: GMS & Google Suite
         tab2 = self._build_grid([
-            ("🛍️ Google Play Store", "Browse & install Android 14 apps inside Waydroid container.", "Open Play Store", ["python3", "/usr/local/bin/aether-playstore.py"]),
-            ("🌐 Chrome / Web Apps", "Launch Firefox / Web Engine for Gmail, Maps, Drive & YouTube.", "Open Browser", ["firefox", "https://www.youtube.com/@ZeroToBootOfficial"]),
-            ("📦 Direct APK Installer", "Sideload any Android .apk package directly from disk.", "Sideload .APK", ["sh", "-c", "FILE=$(zenity --file-selection --file-filter='*.apk' 2>/dev/null) && waydroid app install \"$FILE\""]),
-            ("🔐 GMS & MicroG Bridge", "Sign-in & Play Services container configuration.", "Init Waydroid GMS", ["gnome-terminal", "--", "bash", "-c", "echo 'Run: sudo waydroid init -s GAPPS'; read"]),
+            ("system-software-install", "Google Play Store", "Browse & install Android 14 apps inside Waydroid container.", "Open Play Store", ["python3", "/usr/local/bin/aether-playstore.py"]),
+            ("web-browser", "Chrome / YouTube Web", "Open browser for Gmail, Maps, Drive & @ZeroToBootOfficial.", "Open Browser", ["firefox", "https://www.youtube.com/@ZeroToBootOfficial"]),
+            ("package-x-generic", "Direct APK Installer", "Sideload any Android .apk package directly from disk.", "Sideload .APK", ["sh", "-c", "FILE=$(zenity --file-selection --file-filter='*.apk' 2>/dev/null) && waydroid app install \"$FILE\""]),
+            ("security-high", "GMS & MicroG Bridge", "Initialize Android 14 container with Google Play Services.", "Init Waydroid GMS", ["gnome-terminal", "--", "bash", "-c", "echo 'Run: sudo waydroid init -s GAPPS'; read"]),
         ])
         notebook.append_page(tab2, Gtk.Label(label="📱 Android & GMS"))
 
-        # Tab 3: Gaming & Developer
         tab3 = self._build_grid([
-            ("🎮 Wine / Proton Gaming", "DirectX to Vulkan (DXVK) gaming & .exe runner.", "Launch Game / .EXE", ["bash", "/usr/local/bin/aether-windows-runner.sh"]),
-            ("💻 PowerShell & Bash", "Modern developer terminal with Git, Python 3 & APT.", "Open Terminal", ["gnome-terminal"]),
-            ("🎛️ Control Center", "Toggle Game Mode, Dev Mode, Wi-Fi & Adaptive UI.", "Open Control Center", ["python3", "/usr/local/bin/aether-control-center.py"]),
-            ("⚙️ System Settings", "Display, Network, Themes, About AetherOS 1.0.", "Open Settings", ["python3", "/usr/local/bin/satasos-settings.py"]),
+            ("applications-games", "Wine / Proton Gaming", "DirectX to Vulkan (DXVK) gaming & .exe runner.", "Launch Game / .EXE", ["bash", "/usr/local/bin/aether-windows-runner.sh"]),
+            ("utilities-terminal", "PowerShell & Bash", "Modern developer terminal with Git, Python 3 & APT.", "Open Terminal", ["gnome-terminal"]),
+            ("preferences-desktop-notification", "Notification Center", "Messages, Gmail, Calendar & System Alerts panel.", "Open Notifications", ["python3", "/usr/local/bin/aether-notifications.py"]),
+            ("preferences-desktop-wallpaper", "NavaOS Widgets", "Floating CPU, RAM, Clock & Note desktop gadgets.", "Launch Widgets", ["python3", "/usr/local/bin/apexos-widgets.py"]),
         ])
         notebook.append_page(tab3, Gtk.Label(label="🎮 Gaming & Dev"))
 
@@ -149,20 +167,26 @@ class UniversalHubWindow(Gtk.ApplicationWindow):
         grid = Gtk.Grid(row_spacing=12, column_spacing=12, column_homogeneous=True)
         grid.set_margin_top(12)
         grid.set_margin_bottom(8)
-        grid.set_margin_start(4)
-        grid.set_margin_end(4)
-        for idx, (ctitle, cdesc, cbtn, cmd) in enumerate(items):
+        for idx, (icon_name, ctitle, cdesc, cbtn, cmd) in enumerate(items):
             box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
             box.add_css_class("hub-card")
+            hdr = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
+            ico = Gtk.Image.new_from_icon_name(icon_name)
+            ico.set_pixel_size(32)
             lbl_t = Gtk.Label(xalign=0)
-            lbl_t.set_markup(f"<span size='large' weight='bold'>{ctitle}</span>")
+            lbl_t.set_markup(f"<span size='large' weight='bold' foreground='#ffffff'>{ctitle}</span>")
+            hdr.append(ico)
+            hdr.append(lbl_t)
+
             lbl_d = Gtk.Label(label=cdesc, xalign=0, wrap=True)
             lbl_d.add_css_class("muted")
             lbl_d.set_vexpand(True)
+
             btn = Gtk.Button(label=cbtn)
             btn.add_css_class("action-btn")
             btn.connect("clicked", lambda _b, command=cmd: subprocess.Popen(command))
-            box.append(lbl_t)
+
+            box.append(hdr)
             box.append(lbl_d)
             box.append(btn)
             grid.attach(box, idx % 3, idx // 3, 1, 1)
@@ -178,6 +202,7 @@ class UniversalHubApp(Adw.Application):
         super().__init__(application_id="org.aetheros.hub", flags=Gio.ApplicationFlags.FLAGS_NONE)
 
     def do_activate(self):
+        Adw.StyleManager.get_default().set_color_scheme(Adw.ColorScheme.FORCE_DARK)
         win = self.props.active_window or UniversalHubWindow(self)
         win.present()
 

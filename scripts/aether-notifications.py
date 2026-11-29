@@ -119,6 +119,7 @@ class NotificationCenterApp(Adw.Application):
         super().__init__(application_id="org.aetheros.notifications", flags=Gio.ApplicationFlags.FLAGS_NONE)
 
     def do_activate(self):
+        Adw.StyleManager.get_default().set_color_scheme(Adw.ColorScheme.FORCE_DARK)
         win = self.props.active_window or NotificationCenterWindow(self)
         win.present()
 

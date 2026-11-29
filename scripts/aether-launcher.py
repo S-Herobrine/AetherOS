@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 AetherOS Liquid Glass App Launcher (Image 1 Blueprint)
-Search bar, All/Apps/Games/System filters, 4x3 glowing app grid, and live system sidebar.
+Forced Dark Mode, colorful Papirus icons, glowing borders, and live system monitor sidebar.
 """
 
 import os
@@ -15,27 +15,27 @@ from gi.repository import Gtk, Adw, Gio, GLib
 
 CSS = b"""
 window {
-    background-color: rgba(16, 15, 34, 0.94);
+    background-color: #111026;
     color: #ffffff;
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 22px;
 }
 .search-pill {
-    background-color: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 999px;
     color: #ffffff;
     padding: 4px 12px;
 }
 .filter-btn {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: rgba(255, 255, 255, 0.08);
     color: #cfcbe2;
     border-radius: 999px;
     padding: 5px 12px;
     font-size: 12px;
 }
 .filter-btn-active {
-    background-color: #4F86F7;
+    background-image: linear-gradient(90deg, #4F86F7, #7C3AED);
     color: #ffffff;
     font-weight: 700;
     border-radius: 999px;
@@ -43,37 +43,37 @@ window {
     font-size: 12px;
 }
 .app-tile {
-    background-color: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(124, 140, 255, 0.25);
+    background-image: linear-gradient(145deg, rgba(35, 33, 72, 0.92), rgba(22, 20, 48, 0.92));
+    border: 1px solid rgba(110, 155, 255, 0.35);
     border-radius: 18px;
     padding: 12px 8px;
+    color: #ffffff;
 }
 .app-tile:hover {
-    background-color: rgba(79, 134, 247, 0.22);
-    border-color: rgba(124, 180, 255, 0.75);
+    background-image: linear-gradient(145deg, rgba(58, 70, 138, 0.95), rgba(38, 36, 86, 0.95));
+    border-color: rgba(130, 190, 255, 0.85);
 }
 .stat-card {
     background-color: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 14px;
     padding: 10px;
 }
-.muted { color: #a4a0b8; }
 """
 
 APPS = [
-    ("Chrome", "Apps", "🌐", ["firefox"]),
-    ("YouTube", "Apps", "▶️", ["firefox", "https://www.youtube.com/@ZeroToBootOfficial"]),
-    ("Play Store", "Apps", "🛍️", ["python3", "/usr/local/bin/aether-playstore.py"]),
-    ("Files", "System", "📁", ["python3", "/usr/local/bin/satasos-files.py"]),
-    ("Settings", "System", "⚙️", ["python3", "/usr/local/bin/satasos-settings.py"]),
-    ("Control Center", "System", "🎛️", ["python3", "/usr/local/bin/aether-control-center.py"]),
-    ("System Monitor", "System", "📊", ["python3", "/usr/local/bin/aether-monitor.py"]),
-    ("Notifications", "System", "🔔", ["python3", "/usr/local/bin/aether-notifications.py"]),
-    ("Windows (.exe)", "Games", "🪟", ["bash", "/usr/local/bin/aether-windows-runner.sh"]),
-    ("macOS (.dmg)", "Apps", "🍎", ["bash", "/usr/local/bin/aether-macos-runner.sh"]),
-    ("Widgets", "System", "🧩", ["python3", "/usr/local/bin/apexos-widgets.py"]),
-    ("Terminal", "System", "💻", ["gnome-terminal"]),
+    ("Browser", "Apps", "web-browser", ["firefox"]),
+    ("YouTube", "Apps", "multimedia-video-player", ["firefox", "https://www.youtube.com/@ZeroToBootOfficial"]),
+    ("Play Store", "Apps", "system-software-install", ["python3", "/usr/local/bin/aether-playstore.py"]),
+    ("Files", "System", "system-file-manager", ["python3", "/usr/local/bin/satasos-files.py"]),
+    ("Settings", "System", "preferences-system", ["python3", "/usr/local/bin/satasos-settings.py"]),
+    ("Control Center", "System", "preferences-desktop", ["python3", "/usr/local/bin/aether-control-center.py"]),
+    ("System Monitor", "System", "utilities-system-monitor", ["python3", "/usr/local/bin/aether-monitor.py"]),
+    ("Notifications", "System", "preferences-desktop-notification", ["python3", "/usr/local/bin/aether-notifications.py"]),
+    ("Windows (.exe)", "Games", "applications-games", ["bash", "/usr/local/bin/aether-windows-runner.sh"]),
+    ("macOS (.dmg)", "Apps", "applications-other", ["bash", "/usr/local/bin/aether-macos-runner.sh"]),
+    ("Widgets", "System", "preferences-desktop-wallpaper", ["python3", "/usr/local/bin/apexos-widgets.py"]),
+    ("Terminal", "System", "utilities-terminal", ["gnome-terminal"]),
 ]
 
 
@@ -110,7 +110,7 @@ def read_live_stats():
 class LauncherWindow(Gtk.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title="AetherOS — One Ecosystem. Infinite Possibilities.")
-        self.set_default_size(840, 520)
+        self.set_default_size(860, 530)
         self.current_cat = "All"
         self.filter_buttons = {}
 
@@ -127,7 +127,6 @@ class LauncherWindow(Gtk.ApplicationWindow):
         root.set_margin_end(18)
         self.set_child(root)
 
-        # Top Bar: Brand + Search + Filters
         top = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
         brand = Gtk.Label(xalign=0)
         brand.set_markup("<b>AetherOS</b> <span size='small' foreground='#a4a0b8'>One Ecosystem</span>")
@@ -147,7 +146,6 @@ class LauncherWindow(Gtk.ApplicationWindow):
             top.append(b)
         root.append(top)
 
-        # Body: 4x3 App Grid + Right Mini System Stats Sidebar
         body = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=16)
         body.set_vexpand(True)
 
@@ -163,7 +161,6 @@ class LauncherWindow(Gtk.ApplicationWindow):
         scrolled.set_child(self.flow)
         body.append(scrolled)
 
-        # Right System Stats Panel (Image 1 style)
         sidebar = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
         sidebar.set_size_request(210, -1)
 
@@ -208,18 +205,19 @@ class LauncherWindow(Gtk.ApplicationWindow):
             self.flow.remove(child)
             child = nxt
         q = self.search.get_text().strip().lower()
-        for name, cat, icon, cmd in APPS:
+        for name, cat, icon_name, cmd in APPS:
             if self.current_cat != "All" and cat != self.current_cat:
                 continue
             if q and q not in name.lower():
                 continue
             btn = Gtk.Button()
             btn.add_css_class("app-tile")
-            btn.set_size_request(125, 96)
-            box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+            btn.set_size_request(130, 100)
+            box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
             box.set_valign(Gtk.Align.CENTER)
-            ico = Gtk.Label(use_markup=True, label=f"<span size='xx-large'>{icon}</span>")
-            txt = Gtk.Label(label=name)
+            ico = Gtk.Image.new_from_icon_name(icon_name)
+            ico.set_pixel_size(42)
+            txt = Gtk.Label(use_markup=True, label=f"<b>{name}</b>")
             box.append(ico)
             box.append(txt)
             btn.set_child(box)
@@ -243,6 +241,7 @@ class LauncherApp(Adw.Application):
         super().__init__(application_id="org.aetheros.launcher", flags=Gio.ApplicationFlags.FLAGS_NONE)
 
     def do_activate(self):
+        Adw.StyleManager.get_default().set_color_scheme(Adw.ColorScheme.FORCE_DARK)
         win = self.props.active_window or LauncherWindow(self)
         win.present()
 
