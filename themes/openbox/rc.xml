@@ -16,7 +16,7 @@
   </placement>
   <theme>
     <name>aetheros-theme</name>
-    <titleLayout>NLIMC</titleLayout>
+    <titleLayout>CIML</titleLayout>
     <keepBorder>yes</keepBorder>
     <animateIconify>yes</animateIconify>
     <font place="ActiveWindow">

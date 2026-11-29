@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=AetherOS Notifications
+GenericName=Notification Center
+Comment=Messages, Gmail, Calendar & System Alerts for AetherOS
+Exec=python3 /usr/local/bin/aether-notifications.py
+Icon=preferences-desktop-notification
+Terminal=false
+Categories=System;Utility;
+StartupNotify=true

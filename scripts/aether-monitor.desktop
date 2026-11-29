@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=AetherOS Monitor
+GenericName=System Monitor
+Comment=Live CPU, Memory, Disk, Network & Diagnostics for AetherOS
+Exec=python3 /usr/local/bin/aether-monitor.py
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;Monitor;
+StartupNotify=true

@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <openbox_menu xmlns="http://openbox.org/3.4/menu">
   <menu id="root-menu" label="AetherOS">
-    <item label="✨ AetherOS Universal Hub (6-in-1)">
+    <item label="🚀 AetherOS App Launcher">
+      <action name="Execute">
+        <command>python3 /usr/local/bin/aether-launcher.py</command>
+      </action>
+    </item>
+    <item label="✨ AetherOS Universal Hub (7-in-1)">
       <action name="Execute">
         <command>python3 /usr/local/bin/aether-hub.py</command>
       </action>
@@ -14,6 +19,16 @@
     <item label="🎛️ AetherOS Control Center">
       <action name="Execute">
         <command>python3 /usr/local/bin/aether-control-center.py</command>
+      </action>
+    </item>
+    <item label="📊 AetherOS System Monitor">
+      <action name="Execute">
+        <command>python3 /usr/local/bin/aether-monitor.py</command>
+      </action>
+    </item>
+    <item label="🔔 AetherOS Notifications">
+      <action name="Execute">
+        <command>python3 /usr/local/bin/aether-notifications.py</command>
       </action>
     </item>
     <item label="🚀 Install AetherOS 1.0">

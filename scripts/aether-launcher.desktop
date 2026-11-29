@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=AetherOS Launcher
+GenericName=App Launcher
+Comment=AetherOS Liquid Glass Start Menu & System Overview
+Exec=python3 /usr/local/bin/aether-launcher.py
+Icon=/usr/share/pixmaps/aether-icon.png
+Terminal=false
+Categories=System;
+StartupNotify=false
