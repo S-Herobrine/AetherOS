@@ -69,13 +69,11 @@ elif command -v tint2 >/dev/null 2>&1; then
     tint2 &
 fi
 
-# 6. Auto-launch Floating Desktop Widgets & AetherOS Universal Hub
-if [ -f "/usr/local/bin/apexos-widgets.py" ]; then
-    (sleep 1 && python3 /usr/local/bin/apexos-widgets.py) &
-fi
+# 6. Auto-launch AetherOS 4-Platform Hub & Play Store on first login (Clean Concept Layout)
 if [ -f "/usr/local/bin/aether-hub.py" ] && [ ! -f "${HOME}/.config/aetheros-hub-shown" ]; then
     touch "${HOME}/.config/aetheros-hub-shown"
-    (sleep 2 && python3 /usr/local/bin/aether-hub.py) &
+    (sleep 1 && python3 /usr/local/bin/aether-hub.py) &
+    (sleep 2 && python3 /usr/local/bin/aether-playstore.py) &
 fi
 
 # 7. Exec Openbox Window Manager (Rock-solid, zero segfault, 75MB RAM)

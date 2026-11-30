@@ -78,6 +78,19 @@ set -euo pipefail
 
 apt-get update
 apt-get install -y --no-install-recommends \
+    curl \
+    ca-certificates \
+    gnupg
+
+# Add Waydroid repository for real Android 14 + Google Play Services (GAPPS)
+mkdir -p /usr/share/keyrings
+curl -fsSL https://repo.waydro.id/waydroid.gpg | gpg --dearmor -o /usr/share/keyrings/waydroid-keyring.gpg 2>/dev/null || true
+if [ -f /usr/share/keyrings/waydroid-keyring.gpg ]; then
+    echo "deb [signed-by=/usr/share/keyrings/waydroid-keyring.gpg] https://repo.waydro.id/ noble main" > /etc/apt/sources.list.d/waydroid.list
+fi
+
+apt-get update
+apt-get install -y --no-install-recommends \
     linux-generic \
     casper \
     user-setup \
@@ -147,6 +160,8 @@ apt-get install -y --no-install-recommends \
     plymouth \
     plymouth-themes \
     plymouth-label
+
+apt-get install -y --no-install-recommends cage waydroid || true
 
 CHROOT_PKG_EOF
 
