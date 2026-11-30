@@ -49,6 +49,7 @@ class ApexWidgetsApp(Adw.Application):
         )
 
     def do_activate(self):
+        Adw.StyleManager.get_default().set_color_scheme(Adw.ColorScheme.FORCE_DARK)
         win = self.props.active_window
         if not win:
             win = ApexWidgetsWindow(application=self)

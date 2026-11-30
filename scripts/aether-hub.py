@@ -10,6 +10,7 @@ import gi
 gi.require_version('Gtk', '4.0')
 gi.require_version('Adw', '1')
 from gi.repository import Gtk, Adw, Gio, GLib
+from aether_ui import apply_aether_header
 
 CSS = b"""
 window {
@@ -87,6 +88,7 @@ class UniversalHubWindow(Gtk.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title="AetherOS — One Ecosystem. Infinite Possibilities.")
         self.set_default_size(920, 620)
+        apply_aether_header(self, "One Ecosystem. Infinite Possibilities.")
 
         provider = Gtk.CssProvider()
         provider.load_from_data(CSS)

@@ -195,10 +195,13 @@ if [ -f "${WORKSPACE_ROOT}/themes/openbox/menu.xml" ]; then
     cp "${WORKSPACE_ROOT}/themes/openbox/menu.xml" "${BUILD_DIR}/etc/xdg/openbox/menu.xml" 2>/dev/null || true
 fi
 
-# Copy Tint2 Liquid Glass Dock Theme
+# Copy Tint2 Liquid Glass Dock & Top Status Bar Themes
 if [ -f "${WORKSPACE_ROOT}/themes/tint2/aetheros-dock.tint2rc" ]; then
     cp "${WORKSPACE_ROOT}/themes/tint2/aetheros-dock.tint2rc" "${BUILD_DIR}/etc/xdg/tint2/aetheros-dock.tint2rc" 2>/dev/null || true
     cp "${WORKSPACE_ROOT}/themes/tint2/aetheros-dock.tint2rc" "${BUILD_DIR}/etc/xdg/tint2/tint2rc" 2>/dev/null || true
+fi
+if [ -f "${WORKSPACE_ROOT}/themes/tint2/aetheros-topbar.tint2rc" ]; then
+    cp "${WORKSPACE_ROOT}/themes/tint2/aetheros-topbar.tint2rc" "${BUILD_DIR}/etc/xdg/tint2/aetheros-topbar.tint2rc" 2>/dev/null || true
 fi
 
 # Copy Picom Liquid Glass Blur & VM-Fast Configs

@@ -11,6 +11,7 @@ import gi
 gi.require_version('Gtk', '4.0')
 gi.require_version('Adw', '1')
 from gi.repository import Gtk, Adw, Gio, GLib
+from aether_ui import apply_aether_header
 
 CSS = b"""
 window {
@@ -41,6 +42,7 @@ class MonitorWindow(Gtk.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title="AetherOS System Monitor")
         self.set_default_size(820, 520)
+        apply_aether_header(self, "System Monitor")
 
         provider = Gtk.CssProvider()
         provider.load_from_data(CSS)

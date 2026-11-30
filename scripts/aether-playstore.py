@@ -12,6 +12,7 @@ import gi
 gi.require_version('Gtk', '4.0')
 gi.require_version('Adw', '1')
 from gi.repository import Gtk, Adw, Gio
+from aether_ui import apply_aether_header
 
 CSS = b"""
 window {
@@ -97,6 +98,7 @@ class PlayStoreWindow(Gtk.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title="AetherOS — Google Play Store")
         self.set_default_size(940, 600)
+        apply_aether_header(self, "Google Play Store")
 
         provider = Gtk.CssProvider()
         provider.load_from_data(CSS)

@@ -10,6 +10,7 @@ import gi
 gi.require_version('Gtk', '4.0')
 gi.require_version('Adw', '1')
 from gi.repository import Gtk, Adw, Gio, GLib
+from aether_ui import apply_aether_header
 
 CSS = b"""
 window {
@@ -39,6 +40,7 @@ class NotificationCenterWindow(Gtk.ApplicationWindow):
         super().__init__(application=app, title="AetherOS Notification Center")
         self.set_default_size(420, 620)
         self.set_resizable(False)
+        apply_aether_header(self, "Notification Center")
 
         provider = Gtk.CssProvider()
         provider.load_from_data(CSS)

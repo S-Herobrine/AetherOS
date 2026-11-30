@@ -56,9 +56,14 @@ if command -v dunst >/dev/null 2>&1; then
     dunst &
 fi
 
-# 5. Launch AetherOS Floating Liquid Glass Dock
+# 5. Launch AetherOS Top Status Bar + Floating Liquid Glass Dock
+TOPBAR_CFG="/etc/xdg/tint2/aetheros-topbar.tint2rc"
 TINT2_CFG="/etc/xdg/tint2/aetheros-dock.tint2rc"
 USER_TINT2="${HOME}/.config/tint2/tint2rc"
+
+if [ -f "${TOPBAR_CFG}" ] && command -v tint2 >/dev/null 2>&1; then
+    tint2 -c "${TOPBAR_CFG}" &
+fi
 
 if [ -f "${TINT2_CFG}" ]; then
     cp -f "${TINT2_CFG}" "${USER_TINT2}" 2>/dev/null || true
@@ -67,10 +72,13 @@ elif command -v tint2 >/dev/null 2>&1; then
     tint2 &
 fi
 
-# 6. Auto-launch AetherOS Universal Hub on first login (6-in-1 OS showcase)
+# 6. Auto-launch Floating Desktop Widgets & AetherOS Universal Hub
+if [ -f "/usr/local/bin/apexos-widgets.py" ]; then
+    (sleep 1 && python3 /usr/local/bin/apexos-widgets.py) &
+fi
 if [ -f "/usr/local/bin/aether-hub.py" ] && [ ! -f "${HOME}/.config/aetheros-hub-shown" ]; then
     touch "${HOME}/.config/aetheros-hub-shown"
-    (sleep 1 && python3 /usr/local/bin/aether-hub.py) &
+    (sleep 2 && python3 /usr/local/bin/aether-hub.py) &
 fi
 
 # 7. Exec Openbox Window Manager (Rock-solid, zero segfault, 75MB RAM)
