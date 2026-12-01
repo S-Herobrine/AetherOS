@@ -140,6 +140,7 @@ apt-get install -y --no-install-recommends \
     gir1.2-gtk-4.0 \
     gir1.2-adw-1 \
     gir1.2-gtk-3.0 \
+    gir1.2-webkit2-4.1 \
     vlc \
     gimp \
     firefox \
@@ -261,6 +262,11 @@ fi
 if [ -d "${WORKSPACE_ROOT}/desktop/settings" ]; then
     cp "${WORKSPACE_ROOT}/desktop/settings/"*.py "${BUILD_DIR}/usr/local/bin/" 2>/dev/null || true
     cp "${WORKSPACE_ROOT}/desktop/settings/"*.desktop "${BUILD_DIR}/usr/share/applications/" 2>/dev/null || true
+fi
+if [ -d "${WORKSPACE_ROOT}/desktop/aether-shell" ]; then
+    mkdir -p "${BUILD_DIR}/usr/local/share/aether-shell"
+    cp -r "${WORKSPACE_ROOT}/desktop/aether-shell/"* "${BUILD_DIR}/usr/local/share/aether-shell/" 2>/dev/null || true
+    chmod +x "${BUILD_DIR}/usr/local/share/aether-shell/"*.py 2>/dev/null || true
 fi
 if [ -d "${WORKSPACE_ROOT}/scripts" ]; then
     cp "${WORKSPACE_ROOT}/scripts/"*.sh "${BUILD_DIR}/usr/local/bin/" 2>/dev/null || true

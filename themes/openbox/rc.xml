@@ -119,6 +119,12 @@
     </context>
   </mouse>
   <applications>
+    <application title="AetherOS Shell">
+      <decor>no</decor>
+      <layer>below</layer>
+      <fullscreen>yes</fullscreen>
+      <skip_taskbar>yes</skip_taskbar>
+    </application>
     <application class="org.aetheros.*">
       <decor>no</decor>
     </application>

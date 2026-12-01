@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AetherOS — One Ecosystem. Infinite Possibilities.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; user-select: none; }
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #070614;
+      color: #ffffff;
+    }
+    .wallpaper-crystal {
+      background:
+        radial-gradient(circle at 18% 22%, rgba(168, 85, 247, 0.50), transparent 42%),
+        radial-gradient(circle at 78% 28%, rgba(56, 189, 248, 0.45), transparent 46%),
+        radial-gradient(circle at 52% 82%, rgba(236, 72, 153, 0.38), transparent 48%),
+        linear-gradient(135deg, #070616 0%, #150e36 45%, #0a153a 100%);
+    }
+    /* Liquid Glass Specular Refraction */
+    .liquid-glass {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(22, 24, 52, 0.62));
+      backdrop-filter: blur(36px) saturate(190%);
+      -webkit-backdrop-filter: blur(36px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow:
+        0 30px 75px rgba(0, 0, 0, 0.65),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.35),
+        inset 0 -1px 1px rgba(120, 170, 255, 0.18);
+      border-radius: 22px;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .liquid-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      transition: all 0.2s ease;
+    }
+    .liquid-card:hover {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.20), rgba(91, 124, 250, 0.16));
+      border-color: rgba(145, 190, 255, 0.65);
+      transform: translateY(-2px);
+    }
+    .liquid-dock {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0.08));
+      backdrop-filter: blur(34px) saturate(200%);
+      -webkit-backdrop-filter: blur(34px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.60), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+    .dock-icon { transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1); }
+    .dock-icon:hover { transform: translateY(-6px) scale(1.14); }
+    .tl-dot { width: 12px; height: 12px; border-radius: 999px; cursor: pointer; }
+    .tl-red { background: #FF5F56; }
+    .tl-yellow { background: #FFBD2E; }
+    .tl-green { background: #27C93F; }
+    .android-portrait { width: 390px; height: 610px; }
+    .android-landscape { width: 760px; height: 430px; }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .pop-in { animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.25); border-radius: 999px; }
+  </style>
+</head>
+<body class="h-screen w-screen wallpaper-crystal flex flex-col justify-between relative">
+
+  <!-- TOP LIQUID GLASS BAR -->
+  <header class="h-8 px-4 bg-white/10 backdrop-blur-2xl border-b border-white/15 flex items-center justify-between text-xs z-40">
+    <div class="flex items-center gap-3">
+      <div class="flex items-center gap-1.5 mr-1">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#FF5F56]"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[#27C93F]"></span>
+      </div>
+      <span class="font-semibold tracking-wide">AetherOS</span>
+      <span class="text-white/55 hidden sm:inline">One Ecosystem. Infinite Possibilities.</span>
+    </div>
+
+    <div class="flex items-center gap-3 text-white/90">
+      <button onclick="openWin('win-control')" class="hover:bg-white/15 px-2.5 py-0.5 rounded-full flex items-center gap-2 transition">
+        <span>📶</span><span>🔵</span><span>5G</span><span>🔋 84%</span>
+      </button>
+      <button onclick="openWin('win-notif')" class="hover:bg-white/15 px-2.5 py-0.5 rounded-full font-mono font-semibold transition" id="topClock">12:38 PM</button>
+      <button onclick="launchOS('lock')" title="Lock Screen" class="hover:bg-white/15 px-2 py-0.5 rounded-full transition">🔒</button>
+    </div>
+  </header>
+
+  <!-- DESKTOP WORKSPACE -->
+  <main class="relative flex-1 w-full overflow-hidden p-6">
+
+    <!-- HERO WATERMARK -->
+    <div class="absolute top-6 left-8 flex items-center gap-4 pointer-events-none">
+      <img src="/logo.png" onerror="this.src='../../branding/logo.png'" class="w-16 h-16 rounded-2xl shadow-2xl" />
+      <div>
+        <div class="text-4xl font-bold tracking-tight drop-shadow">AetherOS</div>
+        <div class="text-sm text-white/80">One Ecosystem. Infinite Possibilities.</div>
+      </div>
+    </div>
+
+    <!-- RIGHT-SIDE LIQUID GLASS WIDGETS -->
+    <aside class="absolute top-4 right-5 w-60 flex flex-col gap-3 z-10">
+      <div class="liquid-card p-3.5 backdrop-blur-2xl">
+        <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+          <span>Calendar</span>
+          <span class="text-white/75" id="widgetDate">Live</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-14 h-14 rounded-full bg-white/90 text-slate-900 flex items-center justify-center font-bold text-sm shadow-inner" id="widgetClock">12:00</div>
+          <div class="text-[10px] leading-tight text-white/85 font-mono">
+            M T W T F S S<br/>1 2 3 4 5 6 7<br/>8 9 10 11 12 13 14<br/>15 16 17 18 19 20 21
+          </div>
+        </div>
+      </div>
+
+      <div class="liquid-card p-3.5 backdrop-blur-2xl flex items-center justify-between">
+        <div>
+          <div class="text-xs font-semibold">Weather</div>
+          <div class="text-2xl my-0.5">⛅</div>
+          <div class="text-[11px] text-white/75">Partly Cloudy</div>
+        </div>
+        <div class="text-right">
+          <div class="text-2xl font-bold">26°</div>
+          <div class="text-[11px] text-white/70">Low 15°C</div>
+        </div>
+      </div>
+
+      <div onclick="openWin('win-monitor')" class="liquid-card p-3.5 backdrop-blur-2xl cursor-pointer">
+        <div class="flex justify-between text-xs font-semibold mb-2">
+          <span>System</span>
+          <span class="text-cyan-300" id="widgetDisk">zRAM Active</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="bg-black/25 rounded-lg p-2"><div class="text-[10px] text-white/65">CPU</div><div class="font-bold text-sm" id="widgetCpu">12%</div></div>
+          <div class="bg-black/25 rounded-lg p-2"><div class="text-[10px] text-white/65">RAM</div><div class="font-bold text-sm" id="widgetRam">380 MB</div></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- =================================================================== -->
+    <!-- WINDOW 1: APP LAUNCHER / START SCREEN -->
+    <!-- =================================================================== -->
+    <section id="win-launcher" class="liquid-glass pop-in absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[820px] max-w-[94vw] p-5 z-30">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/15">
+        <div class="flex items-center gap-2">
+          <span onclick="closeWin('win-launcher')" class="tl-dot tl-red"></span>
+          <span class="tl-dot tl-yellow"></span>
+          <span class="tl-dot tl-green"></span>
+          <span class="ml-3 font-semibold text-sm">AetherOS — One Ecosystem. Infinite Possibilities.</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="launcherSearch" oninput="filterLauncher()" type="text" placeholder="🔍 Search AetherOS..." class="bg-white/15 border border-white/20 rounded-full px-4 py-1 text-xs outline-none w-52 text-white placeholder-white/60" />
+          <div class="flex gap-1 text-xs">
+            <button onclick="setCat('All')" class="px-2.5 py-1 rounded-full bg-blue-500 font-semibold">All</button>
+            <button onclick="setCat('Apps')" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20">Apps</button>
+            <button onclick="setCat('Games')" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20">Games</button>
+            <button onclick="setCat('System')" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20">System</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-5">
+        <div id="launcherGrid" class="grid grid-cols-4 gap-3 flex-1"></div>
+        <div class="w-44 flex flex-col gap-2.5">
+          <div class="liquid-card p-3"><div class="text-[11px] text-white/65">Memory</div><div class="text-lg font-bold" id="statRam">380 MB</div></div>
+          <div class="liquid-card p-3 flex justify-between items-center">
+            <div><div class="text-[11px] text-white/65">CPU</div><div class="text-base font-bold" id="statCpu">14%</div></div>
+            <div class="w-10 h-10 rounded-full border-4 border-cyan-400 flex items-center justify-center text-[10px] font-bold">OK</div>
+          </div>
+          <div class="liquid-card p-3"><div class="text-[11px] text-white/65">Storage</div><div class="text-base font-bold" id="statDisk">16 GB</div></div>
+          <button onclick="launchOS('install')" class="liquid-card p-3 bg-emerald-500/25 border-emerald-400/40 text-xs font-bold text-left">🚀 Install AetherOS</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- WINDOW 2: PORTRAIT ANDROID / GOOGLE PLAY STORE + ROTATE BUTTON -->
+    <!-- =================================================================== -->
+    <section id="win-playstore" class="hidden absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center gap-3 z-30">
+      <div id="androidFrame" class="liquid-glass pop-in android-portrait flex flex-col overflow-hidden">
+        <!-- Header -->
+        <div class="px-4 py-3 bg-white/10 border-b border-white/15 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span onclick="closeWin('win-playstore')" class="tl-dot tl-red"></span>
+            <span class="tl-dot tl-yellow"></span>
+            <span class="tl-dot tl-green"></span>
+            <span class="ml-2 font-bold text-xs">▶️ Google Play Store (Android 14)</span>
+          </div>
+          <button onclick="launchOS('waydroid')" class="text-[10px] bg-emerald-500/80 hover:bg-emerald-500 px-2.5 py-1 rounded-full font-bold">Launch Native</button>
+        </div>
+
+        <!-- Mobile Play Store Search -->
+        <div class="p-3.5 flex flex-col gap-3 flex-1 overflow-y-auto">
+          <div class="bg-white/15 border border-white/20 rounded-full px-4 py-2 text-xs flex items-center justify-between">
+            <span>🔍 Search apps & games</span>
+            <span class="w-5 h-5 rounded-full bg-blue-500 flex items-center justify-center text-[10px] font-bold">G</span>
+          </div>
+
+          <!-- Category Tabs -->
+          <div class="flex gap-3 text-xs border-b border-white/10 pb-2 font-semibold">
+            <span class="text-emerald-300 border-b-2 border-emerald-300 pb-1">For you</span>
+            <span class="text-white/60">Top charts</span>
+            <span class="text-white/60">Kids</span>
+            <span class="text-white/60">Categories</span>
+          </div>
+
+          <!-- Featured Apps -->
+          <div class="text-xs font-bold text-white/85">Recommended Android + GMS Apps</div>
+          <div id="playAppsList" class="grid grid-cols-1 gap-2.5">
+            <div class="liquid-card p-3 flex items-center justify-between">
+              <div class="flex items-center gap-3"><span class="text-2xl">▶️</span><div><div class="text-xs font-bold">YouTube</div><div class="text-[10px] text-white/65">Google LLC • 4.4 ★</div></div></div>
+              <button onclick="launchOS('youtube')" class="bg-emerald-500/80 px-3 py-1 rounded-full text-[11px] font-bold">Open</button>
+            </div>
+            <div class="liquid-card p-3 flex items-center justify-between">
+              <div class="flex items-center gap-3"><span class="text-2xl">💬</span><div><div class="text-xs font-bold">WhatsApp Messenger</div><div class="text-[10px] text-white/65">WhatsApp LLC • 4.3 ★</div></div></div>
+              <button onclick="launchOS('waydroid')" class="bg-blue-500/80 px-3 py-1 rounded-full text-[11px] font-bold">Install</button>
+            </div>
+            <div class="liquid-card p-3 flex items-center justify-between">
+              <div class="flex items-center gap-3"><span class="text-2xl">🎧</span><div><div class="text-xs font-bold">Spotify</div><div class="text-[10px] text-white/65">Music & Audio • 4.5 ★</div></div></div>
+              <button onclick="launchOS('waydroid')" class="bg-blue-500/80 px-3 py-1 rounded-full text-[11px] font-bold">Install</button>
+            </div>
+            <div class="liquid-card p-3 flex items-center justify-between">
+              <div class="flex items-center gap-3"><span class="text-2xl">🎵</span><div><div class="text-xs font-bold">TikTok</div><div class="text-[10px] text-white/65">Social • 4.4 ★</div></div></div>
+              <button onclick="launchOS('waydroid')" class="bg-blue-500/80 px-3 py-1 rounded-full text-[11px] font-bold">Install</button>
+            </div>
+            <div class="liquid-card p-3 flex items-center justify-between">
+              <div class="flex items-center gap-3"><span class="text-2xl">🏰</span><div><div class="text-xs font-bold">Clash of Clans (Landscape Ready)</div><div class="text-[10px] text-white/65">Supercell • 4.6 ★</div></div></div>
+              <button onclick="rotateAndroid(true)" class="bg-purple-500/80 px-3 py-1 rounded-full text-[11px] font-bold">Play</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Bottom Nav -->
+        <div class="px-6 py-2.5 bg-white/10 border-t border-white/15 flex justify-around text-[11px]">
+          <span class="text-emerald-300 font-bold">🎮 Games</span>
+          <span class="text-white/75">📱 Apps</span>
+          <span class="text-white/75 cursor-pointer" onclick="launchOS('apk')">📦 Sideload .APK</span>
+        </div>
+      </div>
+
+      <!-- SIDE ROTATE BUTTON FOR ANDROID APPS -->
+      <div class="flex flex-col gap-2">
+        <button onclick="rotateAndroid()" title="Rotate Portrait / Landscape" class="liquid-glass px-3 py-3 text-xs font-bold flex flex-col items-center gap-1 hover:bg-white/20 cursor-pointer">
+          <span class="text-xl">🔄</span>
+          <span id="rotateLabel">Rotate</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- WINDOW 3: FILES -->
+    <!-- =================================================================== -->
+    <section id="win-files" class="hidden liquid-glass pop-in absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[840px] max-w-[94vw] h-[510px] flex overflow-hidden z-30">
+      <div class="w-52 bg-black/20 border-r border-white/15 p-4 text-xs flex flex-col gap-3">
+        <div class="flex items-center gap-2">
+          <span onclick="closeWin('win-files')" class="tl-dot tl-red"></span>
+          <span class="tl-dot tl-yellow"></span>
+          <span class="tl-dot tl-green"></span>
+          <span class="ml-2 font-bold text-sm">AetherOS</span>
+        </div>
+        <button onclick="launchOS('files')" class="bg-blue-500/80 hover:bg-blue-500 py-1.5 rounded-lg font-semibold">Open Real Explorer</button>
+        <div class="space-y-1.5">
+          <div class="px-2.5 py-1.5 rounded-lg bg-white/15 font-semibold">💾 Internal Storage</div>
+          <div class="px-2.5 py-1.5 rounded-lg hover:bg-white/10 cursor-pointer">📄 Documents</div>
+          <div class="px-2.5 py-1.5 rounded-lg hover:bg-white/10 cursor-pointer">⬇ Downloads</div>
+          <div class="px-2.5 py-1.5 rounded-lg hover:bg-white/10 cursor-pointer">🖼️ Pictures</div>
+          <div class="px-2.5 py-1.5 rounded-lg hover:bg-white/10 cursor-pointer">🎬 Videos</div>
+        </div>
+      </div>
+      <div class="flex-1 p-6 overflow-y-auto">
+        <div class="text-xl font-bold mb-5">Internal storage</div>
+        <div class="grid grid-cols-4 gap-4 mb-6 text-center text-xs">
+          <div onclick="launchOS('files')" class="liquid-card p-4 cursor-pointer"><div class="text-4xl mb-2">📘</div>Documents</div>
+          <div onclick="launchOS('files')" class="liquid-card p-4 cursor-pointer"><div class="text-4xl mb-2">📗</div>Downloads</div>
+          <div onclick="launchOS('files')" class="liquid-card p-4 cursor-pointer"><div class="text-4xl mb-2">🖼️</div>Pictures</div>
+          <div onclick="launchOS('files')" class="liquid-card p-4 cursor-pointer"><div class="text-4xl mb-2">🎬</div>Videos</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- WINDOW 4: SETTINGS -->
+    <!-- =================================================================== -->
+    <section id="win-settings" class="hidden liquid-glass pop-in absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[820px] max-w-[94vw] h-[500px] flex overflow-hidden z-30">
+      <div class="w-52 bg-black/20 border-r border-white/15 p-4 text-xs flex flex-col gap-2">
+        <div class="flex items-center gap-2 mb-2">
+          <span onclick="closeWin('win-settings')" class="tl-dot tl-red"></span>
+          <span class="tl-dot tl-yellow"></span>
+          <span class="tl-dot tl-green"></span>
+          <span class="ml-2 font-bold text-sm">Settings</span>
+        </div>
+        <div class="px-3 py-2 rounded-lg bg-white/15 font-semibold">🎨 Personalization</div>
+        <div onclick="launchOS('settings')" class="px-3 py-2 rounded-lg hover:bg-white/10 cursor-pointer">⚙️ Full System Settings</div>
+      </div>
+      <div class="flex-1 p-5 grid grid-cols-2 gap-4 text-xs">
+        <div class="liquid-card p-4"><div class="font-bold mb-2">4 Core Ecosystems</div><div class="text-white/75">Windows (.exe) • Android 14 (GMS) • macOS (.dmg) • Linux (.deb)</div></div>
+        <div class="liquid-card p-4"><div class="font-bold mb-2">Liquid Glass Blur</div><input type="range" value="85" class="w-full accent-blue-400" /></div>
+        <div class="liquid-card p-4"><div class="font-bold mb-2">Unified Dock</div><div>Single centered Liquid Glass dock</div></div>
+        <div class="liquid-card p-4"><div class="font-bold mb-2">About AetherOS</div><div class="text-emerald-300">Version 1.0 • Silent Boot Active</div></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- WINDOW 5: CONTROL CENTER -->
+    <!-- =================================================================== -->
+    <section id="win-control" class="hidden liquid-glass pop-in absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] max-w-[94vw] p-5 z-30">
+      <div class="flex items-center gap-2 pb-3 mb-4 border-b border-white/15">
+        <span onclick="closeWin('win-control')" class="tl-dot tl-red"></span>
+        <span class="tl-dot tl-yellow"></span>
+        <span class="tl-dot tl-green"></span>
+        <span class="ml-2 font-semibold text-xs">AetherOS — Control Center</span>
+      </div>
+      <div class="grid grid-cols-3 gap-3 text-xs mb-3">
+        <div class="liquid-card p-3 bg-blue-500/25">📶 <b>Wi-Fi</b><div class="text-[10px]">Connected</div></div>
+        <div class="liquid-card p-3 bg-blue-500/25">🔵 <b>Bluetooth</b><div class="text-[10px]">On</div></div>
+        <div class="liquid-card p-3 cursor-pointer" onclick="launchOS('lock')">🔒 <b>Lock Screen</b><div class="text-[10px]">Click to Lock</div></div>
+      </div>
+      <div class="grid grid-cols-2 gap-3 text-xs">
+        <div class="liquid-card p-3">☀️ Display<input type="range" value="85" class="w-full accent-blue-400 mt-1" /></div>
+        <div class="liquid-card p-3">🔊 Volume<input type="range" value="75" class="w-full accent-purple-400 mt-1" /></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- WINDOW 6: SYSTEM MONITOR -->
+    <!-- =================================================================== -->
+    <section id="win-monitor" class="hidden liquid-glass pop-in absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[760px] max-w-[94vw] p-5 z-30">
+      <div class="flex items-center gap-2 pb-3 mb-4 border-b border-white/15">
+        <span onclick="closeWin('win-monitor')" class="tl-dot tl-red"></span>
+        <span class="tl-dot tl-yellow"></span>
+        <span class="tl-dot tl-green"></span>
+        <span class="ml-3 font-semibold text-sm">AetherOS — System Monitor</span>
+      </div>
+      <div class="grid grid-cols-3 gap-4 text-xs">
+        <div class="liquid-card p-4"><div class="font-bold mb-1">CPU</div><div class="text-2xl font-bold text-blue-300" id="monCpu">14%</div></div>
+        <div class="liquid-card p-4"><div class="font-bold mb-1">Memory</div><div class="text-2xl font-bold text-purple-300" id="monRam">380 MB</div></div>
+        <div class="liquid-card p-4"><div class="font-bold mb-1">Storage</div><div class="text-2xl font-bold text-cyan-300" id="monDisk">16 GB</div></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- WINDOW 7: NOTIFICATION CENTER -->
+    <!-- =================================================================== -->
+    <section id="win-notif" class="hidden liquid-glass pop-in absolute right-6 top-4 w-80 p-4 z-30 text-xs space-y-2.5">
+      <div class="flex items-center justify-between pb-2 border-b border-white/15">
+        <div class="flex items-center gap-1.5"><span onclick="closeWin('win-notif')" class="tl-dot tl-red"></span><span class="tl-dot tl-yellow"></span><span class="tl-dot tl-green"></span></div>
+        <span class="font-semibold">Notifications</span>
+      </div>
+      <div class="liquid-card p-3"><b>💬 Messages</b><div class="text-white/75 mt-0.5">ZeroToBootOfficial: New AetherOS live!</div></div>
+      <div class="liquid-card p-3"><b>🛡️ System</b><div class="text-white/75 mt-0.5">4-Platform Runtime Ready</div></div>
+    </section>
+
+  </main>
+
+  <!-- SINGLE UNIFIED LIQUID GLASS DOCK -->
+  <footer class="pb-4 flex justify-center z-40">
+    <div class="liquid-dock px-4 py-2 rounded-2xl flex items-center gap-3">
+      <button onclick="openWin('win-launcher')" title="AetherOS Launcher" class="dock-icon w-11 h-11 rounded-xl bg-gradient-to-tr from-blue-600 to-purple-600 flex items-center justify-center font-bold text-lg shadow-lg">A</button>
+      <button onclick="openWin('win-files')" title="Files" class="dock-icon w-11 h-11 rounded-xl bg-blue-500/85 flex items-center justify-center text-xl shadow-lg">📁</button>
+      <button onclick="openWin('win-playstore')" title="Google Play Store (Portrait + Rotate)" class="dock-icon w-11 h-11 rounded-xl bg-emerald-500/85 flex items-center justify-center text-xl shadow-lg">▶️</button>
+      <button onclick="launchOS('terminal')" title="Terminal" class="dock-icon w-11 h-11 rounded-xl bg-slate-800/90 flex items-center justify-center text-xl shadow-lg">💻</button>
+      <button onclick="openWin('win-control')" title="Control Center" class="dock-icon w-11 h-11 rounded-xl bg-indigo-500/85 flex items-center justify-center text-xl shadow-lg">🎛️</button>
+      <button onclick="openWin('win-settings')" title="Settings" class="dock-icon w-11 h-11 rounded-xl bg-slate-600/85 flex items-center justify-center text-xl shadow-lg">⚙️</button>
+      <button onclick="launchOS('browser')" title="Browser" class="dock-icon w-11 h-11 rounded-xl bg-sky-500/85 flex items-center justify-center text-xl shadow-lg">🌐</button>
+    </div>
+  </footer>
+
+  <script>
+    const APPS = [
+      { name: 'Browser', cat: 'Apps', icon: '🌐', color: 'from-blue-500 to-cyan-500', action: () => launchOS('browser') },
+      { name: 'YouTube', cat: 'Apps', icon: '▶️', color: 'from-red-500 to-rose-600', action: () => launchOS('youtube') },
+      { name: 'Play Store', cat: 'Apps', icon: '🛍️', color: 'from-emerald-400 to-blue-500', action: () => openWin('win-playstore') },
+      { name: 'Files', cat: 'System', icon: '📁', color: 'from-blue-500 to-indigo-600', action: () => openWin('win-files') },
+      { name: 'Terminal', cat: 'System', icon: '💻', color: 'from-slate-700 to-slate-900', action: () => launchOS('terminal') },
+      { name: 'Settings', cat: 'System', icon: '⚙️', color: 'from-slate-500 to-slate-700', action: () => openWin('win-settings') },
+      { name: 'Control Center', cat: 'System', icon: '🎛️', color: 'from-purple-500 to-indigo-600', action: () => openWin('win-control') },
+      { name: 'System Monitor', cat: 'System', icon: '📊', color: 'from-cyan-500 to-blue-600', action: () => openWin('win-monitor') },
+      { name: 'Windows (.exe)', cat: 'Games', icon: '🪟', color: 'from-blue-600 to-sky-500', action: () => launchOS('wine') },
+      { name: 'macOS (.dmg)', cat: 'Apps', icon: '🍎', color: 'from-zinc-600 to-zinc-800', action: () => launchOS('macos') },
+      { name: 'Android (.apk)', cat: 'Apps', icon: '🤖', color: 'from-emerald-500 to-green-700', action: () => launchOS('apk') },
+      { name: 'Install OS', cat: 'System', icon: '🚀', color: 'from-emerald-500 to-teal-600', action: () => launchOS('install') }
+    ];
+
+    let activeCat = 'All';
+    let isLandscape = false;
+
+    function setCat(cat) { activeCat = cat; filterLauncher(); }
+
+    function filterLauncher() {
+      const q = document.getElementById('launcherSearch').value.trim().toLowerCase();
+      const grid = document.getElementById('launcherGrid');
+      grid.innerHTML = '';
+      APPS.filter(a => (activeCat === 'All' || a.cat === activeCat) && a.name.toLowerCase().includes(q))
+        .forEach(a => {
+          const el = document.createElement('button');
+          el.className = 'liquid-card p-3 flex flex-col items-center gap-2 cursor-pointer';
+          el.onclick = a.action;
+          el.innerHTML = `
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${a.color} flex items-center justify-center text-2xl shadow-lg">${a.icon}</div>
+            <span class="text-xs font-medium">${a.name}</span>
+          `;
+          grid.appendChild(el);
+        });
+    }
+
+    function openWin(id) {
+      document.querySelectorAll('section[id^="win-"]').forEach(w => {
+        if (w.id !== 'win-notif') w.classList.add('hidden');
+      });
+      const target = document.getElementById(id);
+      if (target) target.classList.remove('hidden');
+    }
+
+    function closeWin(id) {
+      const target = document.getElementById(id);
+      if (target) target.classList.add('hidden');
+    }
+
+    function rotateAndroid(forceLandscape) {
+      const frame = document.getElementById('androidFrame');
+      const list = document.getElementById('playAppsList');
+      const lbl = document.getElementById('rotateLabel');
+      isLandscape = typeof forceLandscape === 'boolean' ? forceLandscape : !isLandscape;
+      if (isLandscape) {
+        frame.classList.remove('android-portrait');
+        frame.classList.add('android-landscape');
+        list.classList.remove('grid-cols-1');
+        list.classList.add('grid-cols-2');
+        lbl.textContent = 'Portrait';
+      } else {
+        frame.classList.remove('android-landscape');
+        frame.classList.add('android-portrait');
+        list.classList.remove('grid-cols-2');
+        list.classList.add('grid-cols-1');
+        lbl.textContent = 'Rotate';
+      }
+    }
+
+    function launchOS(app) {
+      fetch('http://127.0.0.1:7777/run?app=' + encodeURIComponent(app)).catch(() => {});
+    }
+
+    function updateClocks() {
+      const now = new Date();
+      const t = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('topClock').textContent = t;
+      document.getElementById('widgetClock').textContent = t;
+    }
+
+    function pollStats() {
+      fetch('http://127.0.0.1:7777/stats')
+        .then(r => r.json())
+        .then(d => {
+          ['widgetRam', 'statRam', 'monRam'].forEach(id => { const e = document.getElementById(id); if (e) e.textContent = d.ram_used; });
+          ['widgetCpu', 'statCpu', 'monCpu'].forEach(id => { const e = document.getElementById(id); if (e) e.textContent = d.cpu; });
+          ['statDisk', 'monDisk'].forEach(id => { const e = document.getElementById(id); if (e) e.textContent = d.disk; });
+        })
+        .catch(() => {});
+    }
+
+    filterLauncher();
+    updateClocks();
+    setInterval(updateClocks, 10000);
+    setInterval(pollStats, 3000);
+  </script>
+</body>
+</html>
